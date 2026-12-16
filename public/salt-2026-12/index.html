@@ -505,19 +505,23 @@ dialog.vw::backdrop{background:rgba(20,18,15,.6)}
 .film button:hover{opacity:.85}
 .film button[aria-current=true]{border-color:var(--clay);opacity:1}
 .film img{display:block;width:76px;height:56px;object-fit:cover}
-.panel{background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;border-left:1px solid var(--rule)}
+.panel{background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;border-left:1px solid var(--rule);container-type:inline-size}
 .phd{padding:18px 22px 12px;border-bottom:1px solid var(--rule)}
 .phd .lg{font-size:12.5px;font-weight:600;color:var(--clay)}
 .phd h2{font-size:24px;margin:4px 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--paper);color:var(--ink2)}
 .chip.w{background:var(--clay2);color:var(--clay);font-weight:600}.chip.ok{background:var(--sage2);color:var(--sage);font-weight:600}
-.ptabs{display:flex;align-items:center;gap:6px;padding:10px 22px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
-.seg{display:inline-flex;background:var(--paper);border-radius:10px;padding:3px}
-.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:13.5px;color:var(--ink2);min-height:34px}
+.ptabs{display:flex;align-items:center;gap:6px;padding:10px 22px;border-bottom:1px solid var(--rule);flex-wrap:nowrap}
+.seg{display:inline-flex;flex:none;background:var(--paper);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:13.5px;color:var(--ink2);min-height:34px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:500}
-.cp{margin-left:auto;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:6px 12px;font-size:13px;min-height:34px}
-.pbody{overflow:auto;padding:16px 22px 30px}
+.cp{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:6px 12px;font-size:13px;min-height:34px;white-space:nowrap}
+.cp svg{width:15px;height:15px;flex:none}
+.cp.ok{border-color:var(--sage);color:var(--sage)}
+@container (max-width:540px){.ptabs{gap:4px;padding:10px 14px}.seg button{padding:6px 8px;font-size:13px}.cp{padding:6px 9px}.cp span{display:none}}
+@container (max-width:370px){.ptabs{padding:8px 10px}.seg{padding:2px}.seg button{padding:5px 6px;font-size:12.5px}.seg .lg{display:none}}
+.pbody{overflow:auto;padding:16px 22px 30px;container-type:size}
 .rd{font-size:15px;color:var(--ink2);background:var(--paper);border-radius:12px;padding:14px 16px;margin-bottom:16px}
 .rd b{display:block;font-size:12px;color:var(--mut);margin-bottom:4px;font-weight:600}
 .trow{padding:12px 0;border-bottom:1px solid var(--rule)}
@@ -536,7 +540,7 @@ dialog.vw::backdrop{background:rgba(20,18,15,.6)}
 .ldg-sides{display:grid;gap:22px}
 .ldg-side h4{font-family:var(--serif);font-style:italic;font-weight:500;font-size:25px;margin:0 0 6px}
 .ldg-side h4 small{font-family:var(--sans);font-style:normal;font-size:12px;font-weight:400;color:var(--mut);margin-left:8px}
-.ldg-x{overflow:auto;max-height:min(66vh,620px);overscroll-behavior:contain;background:var(--card);border-radius:6px;box-shadow:inset 0 0 0 1px var(--rule)}
+.ldg-x{overflow:auto;max-height:min(620px,calc(100cqh - 8px));overscroll-behavior:contain;background:var(--card);border-radius:6px;box-shadow:inset 0 0 0 1px var(--rule)}
 .ldg-tb{border-collapse:separate;border-spacing:0;width:100%;min-width:0;font-size:13px;line-height:1.4}
 .ldg-tb th{position:sticky;top:0;z-index:2;background:var(--card);text-align:left;font-size:11.5px;font-weight:600;color:var(--mut);padding:8px 8px 5px;border-top:4px double var(--clay);border-bottom:1px solid var(--clay);white-space:nowrap}
 .ldg-tb td{padding:4px 8px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap;color:var(--ink);font-family:var(--sans);font-size:13px}
@@ -548,15 +552,23 @@ dialog.vw::backdrop{background:rgba(20,18,15,.6)}
 .ldg-tb .o{font-family:var(--serif);font-style:italic;font-size:14px}
 .ldg-tb .tt{display:block;font-size:12px;color:var(--ink2)}
 .ldg-tb tr.tot td{border-top:1px solid var(--ink2);font-weight:600}
+.ldg-tb tr.bh td{position:static;background:var(--paper);white-space:normal;padding-top:9px;box-shadow:none}
+.ldg-tb tr.bh b{font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.ldg-tb tr.bh+tr td{border-top:0}
+.ldg-tb tr.rep td{color:var(--mut);font-style:italic}
+.ldg-tb tr.el td{background:color-mix(in srgb,var(--clay2) 55%,var(--card))}
+.ldg-tb .pill{margin-left:6px;font-size:11px;padding:0 7px;vertical-align:1px}
 .mode-o .ldg .tt{display:none}
 .mode-t .ldg .o.h{display:none}.mode-t .ldg .tt{display:inline;font-size:inherit;color:inherit}
-.ldg.yan .ldg-sides{display:flex;align-items:flex-start;gap:0;overflow:auto;max-height:min(66vh,620px);overscroll-behavior:contain;background:var(--card);border-radius:6px;box-shadow:inset 0 0 0 1px var(--rule)}
+.ldg.yan .ldg-sides{display:flex;align-items:flex-start;gap:0;overflow:auto;max-height:min(620px,calc(100cqh - 8px));overscroll-behavior:contain;background:var(--card);border-radius:6px;box-shadow:inset 0 0 0 1px var(--rule)}
 .ldg.yan .ldg-side{flex:none;padding-top:8px}.ldg.yan .ldg-side h4{padding:0 10px}
 .ldg.yan .ldg-side+.ldg-side{border-left:4px double var(--clay)}
 .ldg.yan .ldg-x{overflow:visible;max-height:none;box-shadow:none;border-radius:0}
+.ldg.yan .ldg-tb td:first-child{position:static;box-shadow:none}.ldg.yan .ldg-tb th:first-child{left:auto;box-shadow:none}
 .ldg.yan .ldg-tb td.w{width:17em;min-width:17em}
 .mode-t .ldg-hd .tt{font-family:var(--serif);font-style:italic;margin:0}
-@media (max-width:900px){.vwg{grid-template-columns:1fr;grid-template-rows:minmax(0,52dvh) minmax(0,1fr)}.panel{border-left:0}.film img{width:60px;height:44px}.sbar .ti small{display:none}}
+@media (max-width:420px){.zg{display:none}.phd{padding:12px 16px 8px}.phd h2{font-size:20px;margin:2px 0 6px}}
+@media (max-width:900px){.vwg{grid-template-columns:1fr;grid-template-rows:minmax(0,42dvh) minmax(0,1fr)}.panel{border-left:0}.film img{width:60px;height:44px}.sbar .ti small{display:none}}
 </style>
 <dialog class="vw" id="vw" aria-label="Belge görüntüleyici">
 <div class="vwg">
@@ -573,7 +585,7 @@ dialog.vw::backdrop{background:rgba(20,18,15,.6)}
 </div>
 <aside class="panel">
 <div class="phd"><div class="lg" id="pL"></div><h2 id="pH"></h2><div class="chips" id="pC"></div></div>
-<div class="ptabs"><div class="seg" id="lay" role="group" aria-label="Düzen" hidden><button data-l="d" aria-pressed="true">Defter</button><button data-l="s" aria-pressed="false">Satır satır</button></div><div class="seg" id="mode" role="group" aria-label="Görünüm"><button data-m="b" aria-pressed="true">İkisi</button><button data-m="o" aria-pressed="false">Özgün</button><button data-m="t" aria-pressed="false">Türkçe</button></div><button class="cp" id="cp">Kopyala</button></div>
+<div class="ptabs"><div class="seg" id="lay" role="group" aria-label="Düzen" hidden><button data-l="d" aria-pressed="true">Defter</button><button data-l="s" aria-pressed="false">Satır<span class="lg"> satır</span></button></div><div class="seg" id="mode" role="group" aria-label="Görünüm"><button data-m="b" aria-pressed="true">İkisi</button><button data-m="o" aria-pressed="false">Özgün</button><button data-m="t" aria-pressed="false">Türkçe</button></div><button class="cp" id="cp" aria-label="Kopyala" title="Kopyala"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span>Kopyala</span></button></div>
 <div class="pbody" id="pB"></div>
 </aside>
 </div>
@@ -764,29 +776,60 @@ let list=[],idx=0,z=1,fitW=0,mode="b",lay="d",yan=false;
 try{mode=localStorage.getItem("txmode")||"b";lay=localStorage.getItem("txlay")||"d";yan=localStorage.getItem("txyan")==="1"}catch(e){}
 function setMode(m){mode=m;$$("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));$("#pB").className="pbody mode-"+m;try{localStorage.setItem("txmode",m)}catch(e){}}
 
-/* defter tablosu: TX[k].tablo = {hesap, folyo, sol:{baslik,sutunlar,satirlar}, sag?, not?}; hücre düz metin ya da {o,t} */
+/* defter tablosu: TX[k].tablo = {tur, hesap, folyo, not?, …}; hücre düz metin ya da {o,t}
+   tur "hesap" (varsayılan): sol/sag = {baslik, sutunlar, satirlar} · Doit/Avoir iki yanlı
+   tur "yevmiye": bas?/son? = [[etiket, tutar]], bloklar = [{tarih, baslik, satirlar:[[şube, para birimi, döviz tutarı, açıklama, tutar]], ara?}]
+   tur "form": tarih?, baslik?, satirlar = [[no, hesap adı, borç, alacak, "el"?]], yekun? = [borç, alacak]
+   tur "liste": satirlar = [[hesap adı, folyo]] */
 const TRK={Doit:"Borç",Avoir:"Alacak"};
 const cO=c=>c&&typeof c==="object"?c.o:String(c??"");
 const cT=c=>c&&typeof c==="object"?(c.t||c.o):String(c??"");
 const cell=c=>c&&typeof c==="object"?(c.t&&c.t!==c.o?`<span class="o h">${esc(c.o)}</span><span class="tt">${esc(c.t)}</span>`:`<span class="o">${esc(c.o)}</span>`):esc(c??"");
 const NUM=/^[\d\s.,|/〃\-–—?[\]]*$/;
 const hasSide=s=>s&&s.satirlar&&s.satirlar.length;
-function side(s){
- const cols=s.sutunlar.map((h,i)=>{const v=s.satirlar.map(r=>r[i]).filter(c=>c!==""&&c!=null);return{h,n:v.length>0&&v.every(c=>typeof c==="string"&&NUM.test(c))&&v.some(c=>/\d/.test(c)),w:/açıklama/i.test(h)}});
- const b=typeof s.baslik==="object"?s.baslik:{o:s.baslik,t:TRK[s.baslik]};
- return `<section class="ldg-side"><h4>${esc(b.o)}${b.t&&b.t!==b.o?`<small>${esc(b.t)}</small>`:""}</h4><div class="ldg-x"><table class="ldg-tb"><thead><tr>${cols.map(c=>`<th${c.n?' class="n"':""}>${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${
-  s.satirlar.map(r=>`<tr${r.some(c=>/^\[(ara )?toplam/.test(cO(c)))?' class="tot"':""}>${cols.map((c,i)=>`<td${c.n?' class="n"':c.w?' class="w"':""}>${cell(r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+const numCol=(rows,i)=>{const v=rows.map(r=>r[i]).filter(c=>c!==""&&c!=null);return v.length>0&&v.every(c=>typeof c==="string"&&NUM.test(c))&&v.some(c=>/\d/.test(c))};
+const isTot=r=>r.some(c=>/^\[(ara )?toplam/.test(cO(c)));
+/* satır: dizi (hücreler) ya da {c:[hücreler], cls?, el?} ya da {bh:[tarih, başlık]} */
+function grid(heads,rows,o={}){
+ const R=rows.map(r=>Array.isArray(r)?{c:r}:r),D=R.filter(r=>r.c).map(r=>r.c);
+ const cols=heads.map((h,i)=>({h,n:o.num?o.num.includes(i):numCol(D,i),w:o.wide?o.wide.includes(i):/açıklama|hesap adı/i.test(h)}));
+ const wi=cols.findIndex(c=>c.w);
+ const tr=r=>{if(r.bh)return `<tr class="bh"><td colspan="${cols.length}"><b>${cell(r.bh[0])}</b>${cell(r.bh[1])}</td></tr>`;
+  const cls=r.cls||(isTot(r.c)?"tot":"")+(r.el?" el":"");
+  return `<tr${cls.trim()?` class="${cls.trim()}"`:""}>${cols.map((c,i)=>`<td${c.n?' class="n"':c.w?' class="w"':""}>${cell(r.c[i])}${r.el&&i===wi?'<span class="pill hi">elle eklenmiş</span>':""}</td>`).join("")}</tr>`};
+ return `<div class="ldg-x"><table class="ldg-tb"><thead><tr>${cols.map(c=>`<th${c.n?' class="n"':""}>${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${R.map(tr).join("")}</tbody></table></div>`;
 }
+function side(s){
+ const b=typeof s.baslik==="object"?s.baslik:{o:s.baslik,t:TRK[s.baslik]};
+ return `<section class="ldg-side"><h4>${esc(b.o)}${b.t&&b.t!==b.o?`<small>${esc(b.t)}</small>`:""}</h4>${grid(s.sutunlar,s.satirlar)}</section>`;
+}
+const AT={o:"[ara toplam]",t:"[ara toplam]"};
+const TUR={
+ yevmiye:{heads:["Şube","Para birimi","Döviz tutarı","Açıklama","Tutar"],num:[2,4],wide:[3],
+  rows:tb=>[...(tb.bas||[]).map(([e,t])=>({cls:"rep",c:["","","",e,t]})),
+   ...(tb.bloklar||[]).flatMap(b=>[{bh:[b.tarih,b.baslik]},...b.satirlar,...(b.ara?[{cls:"tot",c:["","","",AT,b.ara]}]:[])]),
+   ...(tb.son||[]).map(([e,t])=>({cls:"tot",c:["","","",e,t]}))]},
+ form:{heads:["No.","Hesap adı","Borç","Alacak"],num:[2,3],wide:[1],
+  rows:tb=>[...tb.satirlar.map(r=>({c:r.slice(0,4),el:r[4]==="el"})),...(tb.yekun?[{cls:"tot",c:["",{o:"Yekûn",t:"Toplam"},tb.yekun[0],tb.yekun[1]]}]:[])]},
+ liste:{heads:["Hesap adı","Folyo"],num:[1],wide:[0],rows:tb=>tb.satirlar}
+};
+const turOf=tb=>TUR[tb.tur]?tb.tur:"hesap";
+const hasTable=tb=>!!tb&&(turOf(tb)==="hesap"?hasSide(tb.sol):TUR[tb.tur].rows(tb).length>0);
 function ledger(tb){
- const two=hasSide(tb.sag);
- return `<div class="ldg${two&&yan?" yan":""}"><div class="ldg-hd"><h3>${cell(tb.hesap)}</h3>${tb.folyo?`<span class="fo">f. ${esc(tb.folyo)}</span>`:""}${two?`<button type="button" id="yan" aria-pressed="${yan}">${yan?"Alt alta":"Yan yana"}</button>`:""}</div><div class="ldg-sides">${side(tb.sol)}${two?side(tb.sag):""}</div></div>`+(tb.not?`<div class="rd"><b>Tablo notu</b>${esc(tb.not)}</div>`:"");
+ const tu=turOf(tb),two=tu==="hesap"&&hasSide(tb.sag),T=TUR[tu];
+ const fo=[tb.tarih?cell(tb.tarih):"",tb.folyo?`${tu==="hesap"?"f.":"s."} ${esc(tb.folyo)}`:""].filter(Boolean).join(" · ");
+ return `<div class="ldg ldg-${tu}${two&&yan?" yan":""}"><div class="ldg-hd"><h3>${cell(tb.hesap)}${tb.baslik?`<span class="tt">${cell(tb.baslik)}</span>`:""}</h3>${fo?`<span class="fo">${fo}</span>`:""}${two?`<button type="button" id="yan" aria-pressed="${yan}">${yan?"Alt alta":"Yan yana"}</button>`:""}</div>${
+  T?grid(T.heads,T.rows(tb),T):`<div class="ldg-sides">${side(tb.sol)}${two?side(tb.sag):""}</div>`}</div>`+(tb.not?`<div class="rd"><b>Tablo notu</b>${esc(tb.not)}</div>`:"");
 }
 function ledgerText(tb){
  const f=c=>mode==="o"?cO(c):mode==="t"?cT(c):(c&&typeof c==="object"&&c.t&&c.t!==c.o?`${c.o} (${c.t})`:cO(c));
- return [tb.sol,tb.sag].filter(hasSide).map(s=>[cO(s.baslik),s.sutunlar.join("\t"),...s.satirlar.map(r=>r.map(f).join("\t"))].join("\n")).join("\n\n");
+ const rowsTxt=(heads,rows)=>[heads.join("\t"),...rows.map(r=>Array.isArray(r)?r.map(f).join("\t"):r.bh?r.bh.map(f).filter(Boolean).join(" · "):r.c.map(f).join("\t")+(r.el?"\t[elle eklenmiş]":""))].join("\n");
+ const T=TUR[turOf(tb)];
+ const hd=[f(tb.hesap),tb.baslik?f(tb.baslik):"",tb.tarih?f(tb.tarih):""].filter(Boolean).join(" · ");
+ return (hd?hd+"\n\n":"")+(T?rowsTxt(T.heads,T.rows(tb)):[tb.sol,tb.sag].filter(hasSide).map(s=>cO(s.baslik)+"\n"+rowsTxt(s.sutunlar,s.satirlar)).join("\n\n"));
 }
 function body(){
- const p=list[idx],t=TX[key(p)],tb=t&&t.tablo&&hasSide(t.tablo.sol)?t.tablo:null;
+ const p=list[idx],t=TX[key(p)],tb=t&&hasTable(t.tablo)?t.tablo:null;
  $("#lay").hidden=!tb;$$("#lay button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lay));
  $("#pB").innerHTML=`<div class="rd"><b>Okuma notu</b>${esc(p[3])}</div>`+(t?(tb&&lay==="d"?ledger(tb):t.p.map(r=>`<div class="trow"><div class="o">${esc(r[0])}</div><div class="t">${esc(r[1])}</div></div>`).join(""))+`<p class="legend">[?] okunamayan ya da emin olunmayan yer · [köşeli parantez] metne eklenen açıklama · … atlanan satırlar${tb&&lay==="d"?" · 〃 defterdeki tekrar işareti":""}</p>`:"");
 }
@@ -819,8 +862,9 @@ $("#vF").addEventListener("click",e=>{const b=e.target.closest("button[data-j]")
 $("#mode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(b)setMode(b.dataset.m)});
 $("#lay").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(b)setLay(b.dataset.l)});
 $("#pB").addEventListener("click",e=>{if(!e.target.closest("#yan"))return;yan=!yan;try{localStorage.setItem("txyan",yan?"1":"0")}catch(e){}setLay(lay)});
-$("#cp").onclick=async()=>{const p=list[idx],t=TX[key(p)],tb=t&&t.tablo&&hasSide(t.tablo.sol)&&lay==="d"?t.tablo:null;const txt=tb?ledgerText(tb):t?t.p.map(r=>mode==="o"?r[0]:mode==="t"?r[1]:r[0]+"\n"+r[1]).join("\n\n"):p[3];
- try{await navigator.clipboard.writeText(`${p[2]}\n\n${txt}`);$("#cp").textContent="Kopyalandı"}catch(e){$("#cp").textContent="Kopyalanamadı"}setTimeout(()=>$("#cp").textContent="Kopyala",1600)};
+$("#cp").onclick=async()=>{const p=list[idx],t=TX[key(p)],tb=t&&hasTable(t.tablo)&&lay==="d"?t.tablo:null;const txt=tb?ledgerText(tb):t?t.p.map(r=>mode==="o"?r[0]:mode==="t"?r[1]:r[0]+"\n"+r[1]).join("\n\n"):p[3];
+ const cp=$("#cp"),lb=m=>{cp.querySelector("span").textContent=m;cp.title=m;cp.setAttribute("aria-label",m)};
+ try{await navigator.clipboard.writeText(`${p[2]}\n\n${txt}`);lb("Kopyalandı");cp.classList.add("ok")}catch(e){lb("Kopyalanamadı")}setTimeout(()=>{lb("Kopyala");cp.classList.remove("ok")},1600)};
 V.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const r=V.getBoundingClientRect();zoom(z*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 V.addEventListener("dblclick",e=>{const r=V.getBoundingClientRect();zoom(z>1?1:2.5,e.clientX-r.left,e.clientY-r.top)});
 let drag=null;
