@@ -4,14 +4,19 @@ Her zaman Türkçe yaz.
 
 Tez bağlamı ve kişisel notlar `CLAUDE.local.md` dosyasında (git'e girmez).
 
-İki ayrı parça var:
+Repo, SALT ziyaret raporu sitesidir ve kökten olduğu gibi yayınlanır; derleme adımı, `package.json` ya da paket yok. Canlı adres: https://osmanli-arsiv.vercel.app/
 
-- Kökteki React/Vite uygulaması (`src/`, `index.html`): arşiv araştırma aracı. SALT raporuyla ilgili işlerde buna dokunma.
-- `public/salt-2026-12/`: SALT ziyaret raporu sitesi. Vite bu klasörü olduğu gibi yayınlar; derleme adımı yok. Canlı adres: https://osmanli-arsiv.vercel.app/salt-2026-12/index.html
+Eski React/Vite arşiv araştırma aracı `eski-uygulama` dalında saklanıyor. O dal yalnızca arşivdir: `main`'e geri birleştirme, istenmedikçe üzerinde çalışma.
 
-## SALT rapor sitesi (`public/salt-2026-12/`)
+## SALT rapor sitesi
 
-Tek dosya: `index.html`. Fotoğraflar `img/` altında.
+Sayfa tek dosya: kökteki `index.html`. Fotoğraflar `img/` altında, arşiv haritasının verisi `arsiv.json`'da (`index.html` bunu göreli yolla `fetch` eder; yolları göreli tut).
+
+### Yayın (Vercel)
+
+- Ayarlar `vercel.json`'da: framework yok, kurulum ve derleme komutu boş, çıktı klasörü kök (`.`).
+- Eski adres `/salt-2026-12/` (ve `/salt-2026-12/index.html`, `/salt-2026-12/img/...`) `vercel.json`'daki yönlendirmelerle köke gider; hash (`#defterler` gibi) tarayıcıda korunur. Danışmana gönderilen bağlantı bu adres; yönlendirmeleri silme.
+- `.vercelignore` Markdown notlarını yayından çıkarır. Köke yeni bir yardımcı dosya eklersen yayınlanmaması gerekiyorsa oraya da yaz.
 
 - Her fotoğrafın iki sürümü var: `X.jpg` (büyük) ve `X_t.jpg` (küçük resim).
 - Dosya adları: `{kod}_{slug}.jpg`. Kod, defterin `kod` alanıdır; alan "—" ise defterin `id`'si kullanılır. Örnekler: `MGL025_s038.jpg`, `jds1_s001.jpg`, `smyrne_s019.jpg`.
@@ -54,7 +59,7 @@ Yeni fotoğraf eklerken üçünü birlikte güncelle: resim dosyaları, `P` sat�
 
 ### İş akışı
 
-- Değişikliği yap ve tarayıcıda kontrol et: `npm run dev`, sonra `http://localhost:5173/salt-2026-12/index.html`.
+- Değişikliği yap ve tarayıcıda kontrol et: kökte `npx serve .`, sonra `http://localhost:3000/` (`fetch` yüzünden dosyayı doğrudan `file://` ile açma; arşiv haritası yüklenmez).
 - Script hatası bütün sayfayı boşaltır. Değişiklikten sonra konsolu kontrol et.
 - Commit mesajı Türkçe ve kısa olsun. `main` dalına push edince Vercel siteyi yayına alır.
 - Büyük değişikliklerde (yeniden tasarım, veri biçimi değişikliği) önce ayrı bir dalda çalış ve Vercel önizlemesini ver; `main`'e birleştirmeyi kullanıcı söyleyecek. Küçük metin düzeltmelerini doğrudan `main`'e alabilirsin.

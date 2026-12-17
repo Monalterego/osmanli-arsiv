@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/salt-2026-12", "destination": "/", "permanent": true },
+    { "source": "/salt-2026-12/", "destination": "/", "permanent": true },
+    { "source": "/salt-2026-12/index.html", "destination": "/", "permanent": true },
+    { "source": "/salt-2026-12/:path*", "destination": "/:path*", "permanent": true }
+  ]
+}
