@@ -2,7 +2,7 @@
   {
     "name": "Accounting Department",
     "url": "https://archives.saltresearch.org/handle/123456789/2303",
-    "description": "Ottoman Bank'in 1856'dan kuruluşundan itibaren tutulan muhasebe defterlerini icerir. Arsiv'in en sureklive butunluklu serisidir.",
+    "description": "Ottoman Bank'ın 1856'dan kuruluşundan itibaren tutulan muhasebe defterlerini içerir. Arşiv'in en sürekli ve bütünlüklü serisidir.",
     "children": [
       {
         "name": "Administration of Indirect Taxes",
@@ -113,7 +113,7 @@
         ]
       },
       {
-        "name": "Düyun-u Umumiye İdaresi",
+        "name": "Düyun-ı Umumiye İdaresi",
         "url": "https://archives.saltresearch.org/handle/123456789/2318",
         "children": [
           {
@@ -433,14 +433,14 @@
   {
     "name": "Issue Department",
     "url": "https://archives.saltresearch.org/handle/123456789/2399",
-    "description": "Bank-i Osmani-i Sahane'nin tedavule soktugu banknotlar ile para basma imtiyazi ve isleviyle ilgili belge, yazisma ve defterlerini icerir.",
+    "description": "Bank-ı Osmani-i Şahane'nin tedavüle soktuğu banknotlar ile para basma imtiyazı ve işleviyle ilgili belge, yazışma ve defterlerini içerir.",
     "children": [
       {
         "name": "Bank-ı Osmani-i Şahane banknotları",
         "url": "https://archives.saltresearch.org/handle/123456789/2400",
         "children": [
           {
-            "name": "II. Abdulaziz (1277-1293)",
+            "name": "Abdülaziz (1277-1293)",
             "url": "https://archives.saltresearch.org/handle/123456789/2401",
             "children": [
               {
@@ -482,7 +482,7 @@
                 "url": "https://archives.saltresearch.org/handle/123456789/2402"
               },
               {
-                "name": "5 liralik banknot - Tristram ve Defes imzali nonemi specimen (1326)",
+                "name": "5 liralik banknot - Tristram ve Defes imzali non émis [?] specimen (1326)",
                 "url": "https://archives.saltresearch.org/handle/123456789/2402"
               }
             ]
@@ -658,7 +658,7 @@
   {
     "name": "Real Estates Department",
     "url": "https://archives.saltresearch.org/handle/123456789/2511",
-    "description": "Osmanli Bankasi'nin gayrimenkulleri ve sube yapilarinа dair belge, defter ve fotograflari bir araya getirir.",
+    "description": "Osmanlı Bankası'nın gayrimenkulleri ve şube yapılarına dair belge, defter ve fotoğrafları bir araya getirir.",
     "children": [
       {
         "name": "Defter ve Kitaplar",
@@ -965,7 +965,7 @@
   {
     "name": "Administrative Office",
     "url": "https://archives.saltresearch.org/handle/123456789/2324",
-    "description": "Reklam dosyalari, sponsorluk dosyalari, poster, davetiye ve el ilani gibi belgeleri icerir.",
+    "description": "Reklam dosyaları, sponsorluk dosyaları, poster, davetiye ve el ilanı gibi belgeleri içerir.",
     "children": [
       {
         "name": "Afişler",
@@ -1152,14 +1152,14 @@
   {
     "name": "Operation Department",
     "url": "https://archives.saltresearch.org/handle/123456789/2450",
-    "description": "Hisse senedi ve tahviller ile degerli kagit emanet islemlerinin belge ve defterlerini icerir.",
+    "description": "Hisse senedi ve tahviller ile değerli kâğıt emanet işlemlerinin belge ve defterlerini içerir.",
     "children": [
       {
         "name": "Esham ve tahvilat",
         "url": "https://archives.saltresearch.org/handle/123456789/2494",
         "children": [
           {
-            "name": "Société de Chemin de fer Ottoman Anatolie S.A. 500 FF (1894)",
+            "name": "Société de Chemin de fer Ottoman d'Anatolie S.A. 500 FF (1894)",
             "url": "https://archives.saltresearch.org/handle/123456789/2494"
           },
           {
@@ -1303,7 +1303,7 @@
   {
     "name": "Ottoman Bank London",
     "url": "https://archives.saltresearch.org/handle/123456789/2496",
-    "description": "Londra'da Guildhall Kutuphanesi'nde bulunan Osmanli Bankasi Arsivleri'nin dijital kopyalarindan olusur.",
+    "description": "Londra'da Guildhall Kütüphanesi'nde bulunan Osmanlı Bankası Arşivleri'nin dijital kopyalarından oluşur.",
     "children": [
       {
         "name": "Dışişleri Bakanlığı",
@@ -1394,7 +1394,7 @@
   {
     "name": "Personnel Department",
     "url": "https://archives.saltresearch.org/handle/123456789/2499",
-    "description": "Cesitli sosyal, ekonomik, dinsel veya etnik kokene sahip cok sayida kisinin bilgilerini iceren belge ve fotograflardan olusur.",
+    "description": "Çeşitli sosyal, ekonomik, dinsel veya etnik kökene sahip çok sayıda kişinin bilgilerini içeren belge ve fotoğraflardan oluşur.",
     "children": [
       {
         "name": "Fotoğraflar",
@@ -1478,7 +1478,7 @@
                 "url": "https://archives.saltresearch.org/handle/123456789/2504"
               },
               {
-                "name": "De Plouc Marquis (1863-1868)",
+                "name": "Marquis de Plœuc [?] (1863-1868)",
                 "url": "https://archives.saltresearch.org/handle/123456789/2504"
               },
               {
