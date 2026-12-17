@@ -310,13 +310,17 @@ td:first-child{font-family:var(--serif);font-size:16px;color:var(--ink)}
 .am-crumb button:hover{text-decoration:underline}
 .am-crumb button[aria-current]{color:var(--ink);font-weight:600;cursor:default;text-decoration:none}
 .am-crumb i{font-style:normal;color:var(--mut)}
-#amSvg{display:flex;justify-content:center;min-height:120px}
+#amSvg{display:flex;justify-content:center;min-height:120px;position:relative}
+.am-ml text{font-size:12px;font-weight:600;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+.am-ml .st-i{fill:var(--clay)}.am-ml .st-h{fill:var(--sage)}
+.am-ml line{stroke:var(--ink2);stroke-width:.75}
+.am-tip{position:absolute;z-index:3;max-width:280px;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.4;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.am-tip b{display:block;font-weight:600}.am-tip span{display:block;color:var(--mut);font-size:12px}
+.am-tip[hidden]{display:none}
 .am-svg{display:block;max-width:100%;border-radius:18px;overflow:hidden;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 .am-svg circle{fill:var(--card);stroke:color-mix(in srgb,var(--mut) 40%,transparent);stroke-width:1;cursor:pointer}
 .am-svg circle.d0{fill:var(--bg);stroke:var(--rule)}
 .am-svg circle.d1{fill:var(--paper)}
-.am-svg circle.in-i{fill:var(--clay2);stroke:color-mix(in srgb,var(--clay) 55%,transparent)}
-.am-svg circle.in-h{fill:var(--sage2);stroke:color-mix(in srgb,var(--sage) 55%,transparent)}
 .am-svg circle.st-i{fill:var(--clay2);stroke:var(--clay);stroke-width:2}
 .am-svg circle.st-h{fill:var(--sage2);stroke:var(--sage);stroke-width:2}
 .am-svg circle.x.st-i{fill:var(--clay)}
@@ -326,11 +330,11 @@ td:first-child{font-family:var(--serif);font-size:16px;color:var(--ink)}
 .am-svg text{font-size:12px;fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 .am-svg text.b{font-weight:600}
 .am-svg text.x{fill:var(--card);stroke:none}
-.am-off{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--rule)}
+.am-off{display:flex;align-items:center;gap:16px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--rule)}
 .am-off button{flex:none;width:118px;height:118px;border-radius:50%;border:2px dashed var(--sage);background:var(--sage2);color:var(--ink);font-size:12.5px;font-weight:500;line-height:1.3;padding:12px;cursor:pointer}
 .am-off button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:3px}
 .am-off p{margin:0;font-size:14px;color:var(--ink2)}
-.am-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--ink2);margin-top:16px}
+.am-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--ink2);margin-top:12px}
 .am-leg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1.5px solid}
 .am-note{font-size:12.5px;color:var(--mut);margin:6px 0 0}
 .am-side{display:grid;gap:16px;min-width:0}
@@ -369,10 +373,10 @@ td:first-child{font-family:var(--serif);font-size:16px;color:var(--ink)}
 <div class="am-map">
 <div class="am-bar"><button type="button" class="cp" id="amBack" disabled>← Geri</button><nav class="am-crumb" id="amCrumb" aria-label="Haritadaki konum"></nav></div>
 <div id="amSvg" role="img" aria-label="SALT kataloğundaki Osmanlı Bankası arşivinin iç içe baloncuk haritası. Aynı içerik yandaki liste görünümünde de var."></div>
-<div class="am-off"><button type="button" id="amOff" aria-pressed="false">Hukuk servisi (Contentieux)</button><p>Hukuk servisi (Contentieux) · Eldem 1994: 9.649 dosya, bunların 5.601'i miras dosyası (SO/SE).<span class="am-note" style="display:block">Katalog dışı; boyutu haritadaki baloncuklarla karşılaştırılmaz.</span></p></div>
 <div class="am-leg"><span><i style="background:var(--clay2);border-color:var(--clay)"></i>İncelendi</span><span><i style="background:var(--sage2);border-color:var(--sage)"></i>Hedef</span><span><i style="background:var(--card);border-color:var(--mut)"></i>Diğer</span><span><i style="background:var(--sage2);border-color:var(--sage);border-style:dashed"></i>Katalog dışı</span></div>
 <p class="am-note">Boyut alt kayıt sayısını gösterir. Koyu dolgulu baloncuk, incelenen ya da hedeflenen kaydın kendisi.</p>
 <p class="am-note">Kesik kenarlı baloncuklar Eldem 1994 envanterinden; SALT kataloğunda karşılığı bulunamadı.</p>
+<div class="am-off"><button type="button" id="amOff" aria-pressed="false">Hukuk servisi (Contentieux)</button><p>Hukuk servisi (Contentieux) · Eldem 1994: 9.649 dosya, bunların 5.601'i miras dosyası (SO/SE).<span class="am-note" style="display:block">Katalog dışı; boyutu haritadaki baloncuklarla karşılaştırılmaz.</span></p></div>
 </div>
 <div class="am-side">
 <div class="box am-info" id="amInfo" aria-live="polite"><p>Harita yükleniyor…</p></div>
@@ -1032,14 +1036,16 @@ new ResizeObserver(()=>{fitAuto();moreChk()}).observe($("#pnl"));
 const D3URL="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js",D3SRI="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A==";
 const nrm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i").toLowerCase().replace(/\s+/g," ").trim();
 /* durum: i = ziyarette incelendi, h = hedef · x = kaydın kendisi · led = sitede fotoğrafı olan defterler · env = Eldem 1994 sayfası */
+/* işaret yalnızca eşleşen düğümün kendisinde (alt kayıtlara geçmez) · s: i = incelendi, h = hedef · x = baktığımız kaydın kendisi · k = haritadaki kısa etiket
+   inc = bu koleksiyondan incelenen defterler [defter id, ağaçta ayrı kaydı var mı] · led = sitede fotoğrafı olan defterler · env = Eldem 1994 sayfası */
 const MARK=[
- {p:["Accounting Department","Main Ledger"],s:"i",led:["mgl025","smyrne","ulu1932"],n:"Ziyarette incelenen üç defter bu koleksiyonda: B.O. Grand livre 1890 (MGL025), Grand livre Smyrne B.I.O. ve O.B. Ulu defter 1932. Son ikisi bu ağaçta ayrı düğüm olarak yer almıyor."},
- {p:["Accounting Department","Main Ledger","B.O. Grand livre 1890"],s:"i",x:1,led:["mgl025"],n:"Ziyarette incelenen MGL025 ile aynı adı taşıyor."},
- {p:["Accounting Department","Sube yevmiye defterleri"],s:"i",led:["jds1"],n:"Ziyarette incelenen Journal des succursales I (1897) bu koleksiyonda; bu ağaçta ayrı düğüm olarak yer almıyor."},
- {p:["Accounting Department","Yevmiye defterleri I"],s:"i",led:["yev1933"],n:"Ziyarette incelenen O.B. Yevmiye 1933 bu koleksiyonda; bu ağaçta ayrı düğüm olarak yer almıyor."},
- {p:["Accounting Department","Esham ve tahvilat defterleri"],s:"h",env:[["s012","s. 12–13"]],n:"Eldem 1994'teki C-DT serisinin (menkul kıymet depozito ve alım defterleri, 1924–1934) SALT'taki karşılığı büyük ihtimalle bu koleksiyon. Buradaki kayıtların tarihleri bu dönemle örtüşmüyor; doğrulanmadı."},
- {p:["Accounting Department","Esham ve tahvilat defterleri","B.I.O. Caisse des depots des titres (1934-1935)"],s:"h",x:1,env:[["s012","s. 12–13"]],n:"C-DT döneminin sonuna en yakın kayıt. Serinin parçası olup olmadığı SALT'ta doğrulanmadı."},
- {p:["Operation Department","Esham ve tahvilat emanet kartlari"],s:"h",env:[["s024","s. 24–25"]],n:"Menkul kıymet depozito kartları (Fichier des déposants de titres; Eldem 1994, s. 24–25), Eldem 1997'nin kaynağı. Harf sırasıyla düzenlenmiş; B yönünde miras dosyalarıyla eşleştirme için aday."}
+ {p:["Accounting Department","Main Ledger"],s:"i",k:"Main Ledger",inc:[["mgl025",1],["smyrne",0],["ulu1932",0]],led:["mgl025","smyrne","ulu1932"]},
+ {p:["Accounting Department","Main Ledger","B.O. Grand livre 1890"],s:"i",x:1,k:"Grand livre 1890",led:["mgl025"],n:"Ziyarette incelenen MGL025 ile aynı adı taşıyor."},
+ {p:["Accounting Department","Sube yevmiye defterleri"],s:"i",k:"Şube yevmiye defterleri",inc:[["jds1",0]],led:["jds1"]},
+ {p:["Accounting Department","Yevmiye defterleri I"],s:"i",k:"Yevmiye defterleri I",inc:[["yev1933",0]],led:["yev1933"]},
+ {p:["Accounting Department","Esham ve tahvilat defterleri"],s:"h",k:"Esham ve tahvilat defterleri",env:[["s012","s. 12–13"]],n:"Eldem 1994'teki C-DT serisinin (menkul kıymet depozito ve alım defterleri, 1924–1934) SALT'taki karşılığı büyük ihtimalle bu koleksiyon. Buradaki kayıtların tarihleri bu dönemle örtüşmüyor; doğrulanmadı."},
+ {p:["Accounting Department","Esham ve tahvilat defterleri","B.I.O. Caisse des depots des titres (1934-1935)"],s:"h",x:1,k:"Caisse des dépôts 1934–35",env:[["s012","s. 12–13"]],n:"C-DT döneminin sonuna en yakın kayıt. Serinin parçası olup olmadığı SALT'ta doğrulanmadı."},
+ {p:["Operation Department","Esham ve tahvilat emanet kartlari"],s:"h",k:"Emanet kartları",env:[["s024","s. 24–25"]],n:"Menkul kıymet depozito kartları (Fichier des déposants de titres; Eldem 1994, s. 24–25), Eldem 1997'nin kaynağı. Harf sırasıyla düzenlenmiş; B yönünde miras dosyalarıyla eşleştirme için aday."}
 ];
 const OFF={id:"off",name:"Hukuk servisi (Contentieux)",off:1,
  note:"SALT'ın çevrimiçi katalog ağacında yok. Eldem 1994 envanterinde (s. 16–23) tanımlı. Yerinin SALT'a sorulması gerekiyor.",
@@ -1053,8 +1059,8 @@ function arsivInit(){
    n.path=par?[...par.path,n.name]:[];n.kids=(o.children||[]).map(c=>mk(c,n));n.cnt=n.kids.reduce((a,k)=>a+1+k.cnt,0);return n};
   AM.root=mk({name:"Osmanlı Bankası arşivi",url:"https://archives.saltresearch.org/handle/123456789/2302",children:data},null);
   const byPath=new Map(AM.nodes.map(n=>[n.path.map(nrm).join("/"),n]));
-  MARK.forEach(m=>{const n=byPath.get(m.p.map(nrm).join("/"));if(n)Object.assign(n,{st:m.s,x:m.x,led:m.led,env:m.env,note:m.n});else console.warn("Arşiv haritası: düğüm bulunamadı",m.p.join(" › "))});
-  AM.nodes.forEach(n=>{n.in=n.st||(n.parent&&n.parent.in)||""});
+  MARK.forEach(m=>{const n=byPath.get(m.p.map(nrm).join("/"));if(n)Object.assign(n,{st:m.s,x:m.x,k:m.k,inc:m.inc,led:m.led,env:m.env,note:m.n});else console.warn("Arşiv haritası: düğüm bulunamadı",m.p.join(" › "))});
+  AM.nodes.forEach(n=>{n.in=n.st||""});
   AM.focus=AM.sel=AM.root;
   $("#amList").innerHTML=`<ul>${AM.root.kids.map(amLi).join("")}<li><button type="button" data-am="off"><span class="am-dot o"></span>${esc(OFF.name)}<small>katalog dışı</small></button></li></ul>`;
   amInfo(AM.root);amCrumb();
@@ -1076,13 +1082,20 @@ function amDraw(){
  const svg=d3.select(box).append("svg").attr("class","am-svg").attr("aria-hidden","true");
  AM.svg=svg;
  AM.C=svg.append("g").selectAll("circle").data(H.descendants()).join("circle")
-  .attr("class",h=>{const n=h.data;return ["d"+Math.min(h.depth,2),n.st?"st-"+n.st:n.in?"in-"+n.in:"",n.x?"x":""].join(" ")})
+  .attr("class",h=>{const n=h.data;return ["d"+Math.min(h.depth,2),n.st?"st-"+n.st:"",n.x?"x":""].join(" ")})
   .on("click",(e,h)=>{e.stopPropagation();amClick(h.data)});
- AM.C.append("title").text(h=>h.data.name+(h.data.cnt?` (${h.data.cnt} alt kayıt)`:""));
  AM.T=svg.append("g").selectAll("text").data(H.descendants()).join("text").classed("b",h=>!!h.data.in).classed("x",h=>!!h.data.x).style("display","none");
+ AM.ML=svg.append("g").attr("class","am-ml");
  svg.on("click",()=>{if(AM.focus.parent)amSelect(AM.focus.parent)});
+ const tip=document.createElement("div");tip.className="am-tip";tip.hidden=true;box.append(tip);
+ svg.on("pointermove",e=>{const h=e.target.__data__;if(e.pointerType!=="mouse"||!h||e.target.tagName!=="circle"){tip.hidden=true;return}
+  const n=h.data,st=n.st==="i"?"İncelendi":n.st==="h"?"Hedef":"";
+  tip.innerHTML=`<b>${esc(n.name)}</b>${n.cnt||st?`<span>${[st,n.cnt?n.cnt+" alt kayıt":""].filter(Boolean).join(" · ")}</span>`:""}`;tip.hidden=false;
+  const r=box.getBoundingClientRect(),w=tip.offsetWidth,x=e.clientX-r.left+14;tip.style.left=Math.max(4,Math.min(x,box.clientWidth-w-4))+"px";tip.style.top=(e.clientY-r.top+16)+"px"});
+ svg.on("pointerleave",()=>{tip.hidden=true});
  AM.view=[H.x,H.y,H.r*2.04];
  amSize();new ResizeObserver(amSize).observe(box);
+ document.fonts?.ready.then(()=>{if(AM.C&&AM.S)amLabels()});
 }
 function amSize(){
  const box=$("#amSvg"),w=box.clientWidth;if(!w||!AM.svg)return;
@@ -1109,12 +1122,51 @@ function amLabels(){
  AM.T.style("display",h=>h.parent===f&&h.r*k>=18?null:"none").each(function(h){
   this.textContent="";if(h.parent!==f||h.r*k<18)return;const L=amWrap(h.data.name,h.r*k);
   L.forEach((t,j)=>{const s=document.createElementNS("http://www.w3.org/2000/svg","tspan");s.setAttribute("x",0);s.setAttribute("y",(j-(L.length-1)/2)*14);s.textContent=t;this.append(s)})});
+ amMarkLabels();
+}
+/* işaretli düğümlerin kısa etiketi: odak altındaki bütün işaretliler (normal etiketi görünen doğrudan çocuklar hariç); önce merkeze, çakışırsa dışarıya, çizgiyle */
+function amMarkLabels(){
+ const g=AM.ML.node();g.textContent="";const f=AM.focus.h,k=AM.k,v=AM.view,S=AM.S,NS="http://www.w3.org/2000/svg",B=[],pad=3;
+ /* engeller: görünen etiketler (B) ve işaretli baloncuklar (C, etiketin kendi baloncuğu hariç) */
+ let C=[],own=null;
+ /* çakışma puanı: çerçeve dışı çok ağır, etiket üstüne binme ağır, işaretli başka baloncuğun üstüne binme orta */
+ const pen=b=>(b.x0<-S/2+2||b.x1>S/2-2||b.y0<-S/2+2||b.y1>S/2-2?1e6:0)+1000*B.filter(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0).length
+  +300*C.filter(c=>c.h!==own&&!own.ancestors().includes(c.h)&&!c.h.ancestors().includes(own)&&Math.max(b.x0-c.x,0,c.x-b.x1)**2+Math.max(b.y0-c.y,0,c.y-b.y1)**2<c.r*c.r).length;
+ const hit=b=>pen(b)>0;
+ AM.T.each(function(h){if(this.style.display==="none"||!this.textContent)return;const b=this.getBBox(),x=(h.x-v[0])*k,y=(h.y-v[1])*k;B.push({x0:x+b.x-pad-5,y0:y+b.y-pad,x1:x+b.x+b.width+pad+5,y1:y+b.y+b.height+pad})});
+ const ms0=f.descendants().filter(h=>h!==f&&h.data.k&&h.r*k>=1.5&&!(h.parent===f&&h.r*k>=18)).sort((a,b)=>b.r-a.r);
+ /* işaretli bir kayıt, etiketi gösterilen işaretli bir koleksiyonun içindeyse onun etiketine eklenir: "Main Ledger › Grand livre 1890" */
+ const sub=new Map(),ms=[];
+ for(const h of ms0){let p=h.parent;while(p&&p!==f&&!ms.includes(p))p=p.parent;if(p&&p!==f)sub.get(p).push(h);else{ms.push(h);sub.set(h,[])}}
+ C=ms0.map(h=>({h,x:(h.x-v[0])*k,y:(h.y-v[1])*k,r:h.r*k}));
+ for(const h of ms){
+  own=h;const cx=(h.x-v[0])*k,cy=(h.y-v[1])*k,R=h.r*k;
+  /* koleksiyon adı ilk satırda, içindeki işaretli kayıt(lar) "› ad" olarak alt satırlarda */
+  const t=document.createElementNS(NS,"text");g.append(t);
+  const lines=[h,...sub.get(h)].map((s,j)=>{const sp=document.createElementNS(NS,"tspan");sp.setAttribute("class","st-"+s.data.st);sp.textContent=(j?"› ":"")+s.data.k;t.append(sp);return sp});
+  const w=Math.max(...lines.map(s=>s.getComputedTextLength())),H=15*lines.length;
+  const bx=(x,y,an)=>{const x0=an==="start"?x:an==="end"?x-w:x-w/2;return {x0:x0-pad,x1:x0+w+pad,y0:y-H/2-pad,y1:y+H/2+pad}};
+  /* baloncuğa sığıyorsa ortasına; sığmıyor ya da çakışıyorsa odaktaki üst baloncuğun (bölüm/koleksiyon) dışına, merkezden dışarı doğru */
+  let A=h;while(A.parent!==f)A=A.parent;
+  const ax=(A.x-v[0])*k,ay=(A.y-v[1])*k,dc=Math.hypot(cx-ax,cy-ay);
+  let pos=null,c=bx(cx,cy,"middle");
+  if(w<=R*1.8&&!hit(c))pos={x:cx,y:cy,an:"middle",b:c};
+  else{const a0=dc>1?Math.atan2(cy-ay,cx-ax):Math.hypot(cx,cy)>1?Math.atan2(cy,cx):-Math.PI/2,d0=Math.max(12,A.r*k-dc-R+12);
+   /* adaylar arasında en kısa çizgiyi seç: uzaklık + açı sapması cezası */
+   let best=1e9;for(const d of [d0,d0+12,d0+26,d0+42,d0+62,d0+86])for(const da of [0,.25,-.25,.5,-.5,.8,-.8,1.2,-1.2,1.6,-1.6,2.1,-2.1,2.6,-2.6,Math.PI]){
+    const a=a0+da,co=Math.cos(a),x=cx+co*(R+d),y=cy+Math.sin(a)*(R+d),an=co>.35?"start":co<-.35?"end":"middle",b=bx(x,y,an),cost=d+28*Math.abs(da)+pen(b);
+    if(cost<best){best=cost;pos={x,y,an,b,a,d}}}
+   if(!pos){const a=a0,x=cx+Math.cos(a)*(R+d0),y=cy+Math.sin(a)*(R+d0);pos={x,y,an:"middle",b:bx(x,y,"middle"),a,d:d0}}}
+  t.style.textAnchor=pos.an;lines.forEach((s,j)=>{s.setAttribute("x",pos.x);s.setAttribute("y",pos.y+(j-(lines.length-1)/2)*15)});B.push(pos.b);
+  if(pos.a!==undefined){const l=document.createElementNS(NS,"line"),co=Math.cos(pos.a),si=Math.sin(pos.a);
+   l.setAttribute("x1",cx+co*R);l.setAttribute("y1",cy+si*R);l.setAttribute("x2",cx+co*(R+pos.d-4));l.setAttribute("y2",cy+si*(R+pos.d-4));g.insertBefore(l,g.firstChild)}
+ }
 }
 function amMark(){if(AM.C)AM.C.classed("sel",h=>h.data===AM.sel&&AM.sel!==AM.focus)}
 function amFocus(n){
  if(!AM.C){AM.focus=n;amCrumb();return}
  if(n===AM.focus){amMark();return}
- AM.focus=n;amCrumb();const h=n.h,to=[h.x,h.y,h.r*2.04];AM.T.style("display","none");
+ AM.focus=n;amCrumb();const h=n.h,to=[h.x,h.y,h.r*2.04];AM.T.style("display","none");AM.ML.node().textContent="";
  if(RM.matches){amZoomTo(to);amLabels();amMark();return}
  const i=window.d3.interpolateZoom(AM.view,to);
  AM.svg.transition().duration(650).tween("zoom",()=>t=>amZoomTo(i(t))).on("end",()=>{amLabels();amMark()});
@@ -1140,13 +1192,13 @@ function amCrumb(){
 function amInfo(n){
  const own=n.url&&(!n.parent||n.url!==n.parent.url);
  const pth=n.off?"Katalog dışı · Eldem 1994 envanteri":n.path.slice(0,-1).join(" › ");
- const st=n.off?`<span class="pill ok">Hedef</span>`:n.st==="i"?`<span class="pill hi">İncelendi</span>`:n.st==="h"?`<span class="pill ok">Hedef</span>`:n.in==="i"?`<span class="pill hi">İncelenen koleksiyonda</span>`:n.in==="h"?`<span class="pill ok">Hedef koleksiyonda</span>`:"";
+ const st=n.off?`<span class="pill ok">Hedef</span>`:n.st==="i"?`<span class="pill hi">İncelendi</span>`:n.st==="h"?`<span class="pill ok">Hedef</span>`:"";
  const cnt=n.off?"":n.cnt?`<span>${n.cnt.toLocaleString("tr-TR")} alt kayıt</span>`:`<span>Alt kaydı yok</span>`;
  const led=(n.led||[]).filter(id=>P.some(p=>p[0]===id)).map(id=>{const p=P.find(q=>q[0]===id);return `<button type="button" class="cp" data-open="${key(p)}">Fotoğrafları aç · ${esc(L(id).t)} (${cnt2(id)})</button>`}).join("");
  const env=(n.env||[]).filter(([s])=>byKey("eldem94/"+s)).map(([s,t])=>`<button type="button" class="cp" data-open="eldem94/${s}">Eldem 1994, ${esc(t)}</button>`).join("");
  const link=n.off?"":own?`<a href="${esc(n.url)}" target="_blank" rel="noopener">SALT'ta aç</a>`:n.url?`<a href="${esc(n.url)}" target="_blank" rel="noopener">Koleksiyon sayfası</a> <span class="am-note">(bu kaydın kendi bağlantısı yok)</span>`:"";
  const intro=n===AM.root?`<p>Yedi bölüm, ${(AM.nodes.length-1).toLocaleString("tr-TR")} düğüm. Haritada bir baloncuğa ya da listeden bir kayda tıklayın.</p>`:"";
- $("#amInfo").innerHTML=`<h3>${esc(n.name)}</h3>${pth?`<p class="pth">${esc(pth)}</p>`:""}${st||cnt?`<div class="meta">${st}${cnt}</div>`:""}${intro}${n.sub?`<p>${esc(n.sub)}</p>`:""}${n.note?`<p>${esc(n.note)}</p>`:""}${n.desc?`<p>${esc(n.desc)}</p>`:""}${link?`<p>${link}</p>`:""}${led||env?`<div class="acts">${led}${env}</div>`:""}`;
+ $("#amInfo").innerHTML=`<h3>${esc(n.name)}</h3>${pth?`<p class="pth">${esc(pth)}</p>`:""}${st||cnt?`<div class="meta">${st}${cnt}</div>`:""}${intro}${n.sub?`<p>${esc(n.sub)}</p>`:""}${n.inc?`<p>Bu koleksiyondan incelenen: ${n.inc.map(([id,v])=>esc(L(id).t)+(id==="mgl025"?" (MGL025)":"")+(v?"":" (ağaçta ayrı kaydı yok)")).join("; ")}</p>`:""}${n.note?`<p>${esc(n.note)}</p>`:""}${n.desc?`<p>${esc(n.desc)}</p>`:""}${link?`<p>${link}</p>`:""}${led||env?`<div class="acts">${led}${env}</div>`:""}`;
 }
 const cnt2=id=>P.filter(p=>p[0]===id).length;
 $("#amBack").onclick=()=>{if(AM.focus&&AM.focus.parent)amSelect(AM.focus.parent)};
