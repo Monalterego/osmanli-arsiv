@@ -486,8 +486,16 @@ ol.nx li::before{content:counter(s);width:32px;height:32px;border-radius:50%;bac
 <style>
 dialog.vw{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:transparent;inset:0}
 dialog.vw::backdrop{background:rgba(20,18,15,.6)}
-.vwg{display:grid;grid-template-columns:minmax(0,1fr) min(460px,40vw);height:100%}
-.stage{background:#1c1a16;color:#ece8df;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.vwg{display:grid;grid-template-columns:minmax(0,1fr) 1px var(--pw,460px);height:100%}
+.vwg.rs{user-select:none;cursor:col-resize}
+.gut{position:relative;z-index:6;background:var(--rule);cursor:col-resize;touch-action:none;outline:0}
+.gut::before{content:"";position:absolute;inset:0 -6px}
+.gut::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:34px;border-radius:3px;background:var(--card);border:1px solid var(--rule);transform:translate(-50%,-50%);transition:border-color .15s,background .15s}
+.gut:hover,.gut:focus-visible,.gut.on{background:var(--clay);box-shadow:0 0 0 1px var(--clay)}
+.gut:hover::after,.gut:focus-visible::after,.gut.on::after{background:var(--clay);border-color:var(--clay)}
+.stage{background:#1c1a16;color:#ece8df;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;container:stg/inline-size}
+@container stg (max-width:560px){.sbar{gap:5px;padding:8px 10px}.sbar .ti small{display:none}.ib{min-width:36px;height:36px;padding:0 9px;font-size:14px}.zl{display:none}}
+@container stg (max-width:400px){.zg{display:none}}
 .sbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
 .sbar .ti{margin-right:auto;font-family:var(--serif);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbar .ti small{font-family:var(--sans);font-size:12.5px;color:#a8a296;margin-left:8px}
@@ -505,7 +513,7 @@ dialog.vw::backdrop{background:rgba(20,18,15,.6)}
 .film button:hover{opacity:.85}
 .film button[aria-current=true]{border-color:var(--clay);opacity:1}
 .film img{display:block;width:76px;height:56px;object-fit:cover}
-.panel{background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;border-left:1px solid var(--rule);container-type:inline-size}
+.panel{background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;container:pnl/inline-size}
 .phd{padding:18px 22px 12px;border-bottom:1px solid var(--rule)}
 .phd .lg{font-size:12.5px;font-weight:600;color:var(--clay)}
 .phd h2{font-size:24px;margin:4px 0 10px}
@@ -536,7 +544,7 @@ dialog.vw::backdrop{background:rgba(20,18,15,.6)}
 .ldg-hd h3{font-size:19px;font-style:italic}
 .ldg-hd .tt{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--ink2);margin-top:3px}
 .ldg-hd .fo{margin-left:auto;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
-.ldg-hd button{border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:2px 10px;font-size:12.5px;min-height:30px;color:var(--ink2)}
+.ldg-hd .seg{padding:2px;border-radius:8px}.ldg-hd .seg button{padding:2px 9px;font-size:12.5px;min-height:28px;border-radius:6px}
 .ldg-sides{display:grid;gap:22px}
 .ldg-side h4{font-family:var(--serif);font-style:italic;font-weight:500;font-size:25px;margin:0 0 6px}
 .ldg-side h4 small{font-family:var(--sans);font-style:normal;font-size:12px;font-weight:400;color:var(--mut);margin-left:8px}
@@ -563,16 +571,37 @@ dialog.vw::backdrop{background:rgba(20,18,15,.6)}
 .ldg-tb .pill{margin-left:6px;font-size:11px;padding:0 7px;vertical-align:1px}
 .mode-o .ldg .tt{display:none}
 .mode-t .ldg .o.h{display:none}.mode-t .ldg .tt{display:inline;font-size:inherit;color:inherit}
-.ldg.yan .ldg-sides{display:flex;align-items:flex-start;gap:0;width:max-content;min-width:100%;background:var(--card);border-radius:6px;box-shadow:inset 0 0 0 1px var(--rule)}
-.ldg.yan .ldg-side{flex:none;padding-top:8px}.ldg.yan .ldg-side h4{padding:0 10px}
-.ldg.yan .ldg-side+.ldg-side{border-left:4px double var(--clay)}
-.ldg.yan .ldg-x{box-shadow:none;border-radius:0}
-.ldg.yan .ldg-side>h4{position:static;width:auto}
-.ldg.yan .ldg-tb td:first-child{position:static;box-shadow:none}.ldg.yan .ldg-tb th:first-child{left:auto;box-shadow:none}
-.ldg.yan .ldg-tb td.w{width:17em;min-width:17em}
+/* tablo düzeni panel genişliğine göre: dar < 520 · orta 520–900 · geniş > 900 (container: pnl = .panel) */
+@container pnl (min-width:520px){
+ .ldg-x{width:100cqw;min-width:0}
+ .ldg-tb :is(th,td){white-space:normal}
+ .ldg-tb td.w{width:auto;min-width:8em}
+ .pbody{--px:16px}
+ .ldg.sk .ldg-tb :is(th,td){padding-left:4px;padding-right:4px}.ldg.sk .ldg-tb td{font-size:clamp(9.5px,calc((100cqw / var(--nc,8) - 8px) / 4.6),12.5px)}.ldg.sk .ldg-tb th{font-size:clamp(10px,calc((100cqw / var(--nc,8) - 8px) / 4.8),11.5px)}.ldg.sk .ldg-tb .o{font-size:1.07em}.ldg.sk .ldg-tb td.w{min-width:5.5em}.ldg.sk .ldg-tb :is(th,td){padding-left:3px;padding-right:3px}
+ .ldg:is(.ldg-form,.ldg-liste) .ldg-tb td.n{white-space:normal}
+}
+@container pnl (min-width:900px){
+ .ldg-tb{line-height:1.3}.ldg-tb td{padding:3px 8px}
+ .ldg-tb td.w{min-width:12em}
+ .ldg-tb tr:not(.bh)>td:not(.w){white-space:nowrap;width:1%}.ldg-tb tr:not(.bh)>td.n{white-space:normal;min-width:3.5em}.ldg-side .ldg-tb td.w{min-width:8em}.ldg-side .ldg-tb :is(th,td){padding-left:6px;padding-right:6px}
+ .ldg-tb .tt{display:block;font-size:11.5px}
+ .ldg.d-oto:not(.cok) .ldg-sides{display:flex;align-items:flex-start;gap:0;width:min-content;min-width:100cqw;background:var(--card);border-radius:6px;box-shadow:inset 0 0 0 1px var(--rule)}
+ .ldg.d-oto:not(.cok) .ldg-side{flex:1 1 0;min-width:min-content;padding-top:8px}.ldg.d-oto:not(.cok) .ldg-side h4{padding:0 10px}
+ .ldg.d-oto:not(.cok) .ldg-side+.ldg-side{border-left:1px solid var(--clay)}
+ .ldg.d-oto:not(.cok) .ldg-x{width:100%;min-width:0;box-shadow:none;border-radius:0}
+ .ldg.d-oto:not(.cok) .ldg-side>h4{position:static;width:auto}
+ .ldg.d-oto:not(.cok) .ldg-tb td:first-child{position:static;box-shadow:none}.ldg.d-oto:not(.cok) .ldg-tb th:first-child{left:auto;box-shadow:none}
+}
+.ldg.d-yan .ldg-sides{display:flex;align-items:flex-start;gap:0;width:min-content;min-width:100cqw;background:var(--card);border-radius:6px;box-shadow:inset 0 0 0 1px var(--rule)}
+.ldg.d-yan .ldg-side{flex:1 1 0;min-width:min-content;padding-top:8px}.ldg.d-yan .ldg-side h4{padding:0 10px}
+.ldg.d-yan .ldg-side+.ldg-side{border-left:1px solid var(--clay)}
+.ldg.d-yan .ldg-x{width:100%;min-width:0;box-shadow:none;border-radius:0}
+.ldg.d-yan .ldg-side>h4{position:static;width:auto}
+.ldg.d-yan .ldg-tb td:first-child{position:static;box-shadow:none}.ldg.d-yan .ldg-tb th:first-child{left:auto;box-shadow:none}
+.ldg.d-yan .ldg-tb td.w{min-width:14em}
 .mode-t .ldg-hd .tt{font-family:var(--serif);font-style:italic;margin:0}
 @media (max-width:420px){.zg{display:none}.phd{padding:12px 16px 8px}.phd h2{font-size:20px;margin:2px 0 6px}}
-@media (max-width:900px){.vwg{grid-template-columns:1fr;grid-template-rows:minmax(0,42dvh) minmax(0,1fr)}.panel{border-left:0}.film img{width:60px;height:44px}.sbar .ti small{display:none}}
+@media (max-width:900px){.vwg{grid-template-columns:1fr;grid-template-rows:minmax(0,var(--ph,42dvh)) 1px minmax(0,1fr)}.vwg.rs{cursor:row-resize}.gut{cursor:row-resize}.gut::before{inset:-8px 0}.gut::after{width:34px;height:6px}.film img{width:60px;height:44px}.sbar .ti small{display:none}}
 </style>
 <dialog class="vw" id="vw" aria-label="Belge görüntüleyici">
 <div class="vwg">
@@ -587,7 +616,8 @@ dialog.vw::backdrop{background:rgba(20,18,15,.6)}
 <div class="view" id="vV"><img id="vI" alt="" draggable="false"></div>
 <div class="film" id="vF"></div>
 </div>
-<aside class="panel">
+<div class="gut" id="gut" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Panel genişliği" aria-controls="pnl"></div>
+<aside class="panel" id="pnl">
 <div class="phd"><div class="lg" id="pL"></div><h2 id="pH"></h2><div class="chips" id="pC"></div></div>
 <div class="ptabs"><div class="seg" id="lay" role="group" aria-label="Düzen" hidden><button data-l="d" aria-pressed="true">Defter</button><button data-l="s" aria-pressed="false">Satır<span class="lg"> satır</span></button></div><div class="seg" id="mode" role="group" aria-label="Görünüm"><button data-m="b" aria-pressed="true">İkisi</button><button data-m="o" aria-pressed="false">Özgün</button><button data-m="t" aria-pressed="false">Türkçe</button></div><button class="cp" id="cp" aria-label="Kopyala" title="Kopyala"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span>Kopyala</span></button></div>
 <div class="pbody" id="pB"></div>
@@ -776,8 +806,10 @@ $("#ltabs").addEventListener("click",e=>{const b=e.target.closest(".ltab");if(b)
 
 /* görüntüleyici */
 const dlg=$("#vw"),V=$("#vV"),I=$("#vI");
-let list=[],idx=0,z=1,fitW=0,mode="b",lay="d",yan=false;
-try{mode=localStorage.getItem("txmode")||"b";lay=localStorage.getItem("txlay")||"d";yan=localStorage.getItem("txyan")==="1"}catch(e){}
+const DUZ={oto:"Otomatik",yan:"Yan yana",alt:"Alt alta"};
+let list=[],idx=0,z=1,fitW=0,mode="b",lay="d",duz="oto";
+try{mode=localStorage.getItem("txmode")||"b";lay=localStorage.getItem("txlay")||"d";duz=localStorage.getItem("txduz")||"oto"}catch(e){}
+if(!DUZ[duz])duz="oto";
 function setMode(m){mode=m;$$("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));$("#pB").className="pbody mode-"+m;try{localStorage.setItem("txmode",m)}catch(e){}}
 
 /* defter tablosu: TX[k].tablo = {tur, hesap, folyo, not?, …}; hücre düz metin ya da {o,t}
@@ -801,7 +833,7 @@ function grid(heads,rows,o={}){
  const tr=r=>{if(r.bh)return `<tr class="bh"><td colspan="${cols.length}"><b>${cell(r.bh[0])}</b>${cell(r.bh[1])}</td></tr>`;
   const cls=r.cls||(isTot(r.c)?"tot":"")+(r.el?" el":"");
   return `<tr${cls.trim()?` class="${cls.trim()}"`:""}>${cols.map((c,i)=>`<td${c.n?' class="n"':c.w?' class="w"':""}>${cell(r.c[i])}${r.el&&i===wi?'<span class="pill hi">elle eklenmiş</span>':""}</td>`).join("")}</tr>`};
- return `<div class="ldg-x"><table class="ldg-tb"><thead><tr>${cols.map(c=>`<th${c.n?' class="n"':""}>${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${R.map(tr).join("")}</tbody></table></div>`;
+ return `<div class="ldg-x"><table class="ldg-tb" style="--nc:${cols.length}"><thead><tr>${cols.map(c=>`<th${c.n?' class="n"':""}>${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${R.map(tr).join("")}</tbody></table></div>`;
 }
 function side(s){
  const b=typeof s.baslik==="object"?s.baslik:{o:s.baslik,t:TRK[s.baslik]};
@@ -822,7 +854,7 @@ const hasTable=tb=>!!tb&&(turOf(tb)==="hesap"?hasSide(tb.sol):TUR[tb.tur].rows(t
 function ledger(tb){
  const tu=turOf(tb),two=tu==="hesap"&&hasSide(tb.sag),T=TUR[tu];
  const fo=[tb.tarih?cell(tb.tarih):"",tb.folyo?`${tu==="hesap"?"f.":"s."} ${esc(tb.folyo)}`:""].filter(Boolean).join(" · ");
- return `<div class="ldg ldg-${tu}${two&&yan?" yan":""}"><div class="ldg-hd"><h3>${cell(tb.hesap)}${tb.baslik?`<span class="tt">${cell(tb.baslik)}</span>`:""}</h3>${fo?`<span class="fo">${fo}</span>`:""}${two?`<button type="button" id="yan" aria-pressed="${yan}">${yan?"Alt alta":"Yan yana"}</button>`:""}</div>${
+ return `<div class="ldg ldg-${tu}${tu==="hesap"&&Math.max(tb.sol.sutunlar.length,two?tb.sag.sutunlar.length:0)>6?" sk":""}${two?" d-"+duz+"":""}"><div class="ldg-hd"><h3>${cell(tb.hesap)}${tb.baslik?`<span class="tt">${cell(tb.baslik)}</span>`:""}</h3>${fo?`<span class="fo">${fo}</span>`:""}${two?`<div class="seg" id="duz" role="group" aria-label="Doit ve Avoir düzeni">${Object.entries(DUZ).map(([k,v])=>`<button type="button" data-d="${k}" aria-pressed="${k===duz}"${k==="oto"?' title="Panel genişse yan yana; dar ya da sığmıyorsa alt alta"':""}>${v}</button>`).join("")}</div>`:""}</div>${
   T?grid(T.heads,T.rows(tb),T):`<div class="ldg-sides">${side(tb.sol)}${two?side(tb.sag):""}</div>`}</div>`+(tb.not?`<div class="rd"><b>Tablo notu</b>${esc(tb.not)}</div>`:"");
 }
 function ledgerText(tb){
@@ -836,7 +868,11 @@ function body(){
  const p=list[idx],t=TX[key(p)],tb=t&&hasTable(t.tablo)?t.tablo:null;
  $("#lay").hidden=!tb;$$("#lay button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lay));
  $("#pB").innerHTML=`<div class="pin"><div class="rd"><b>Okuma notu</b>${esc(p[3])}</div>`+(t?(tb&&lay==="d"?ledger(tb):t.p.map(r=>`<div class="trow"><div class="o">${esc(r[0])}</div><div class="t">${esc(r[1])}</div></div>`).join(""))+`<p class="legend">[?] okunamayan ya da emin olunmayan yer · [köşeli parantez] metne eklenen açıklama · … atlanan satırlar${tb&&lay==="d"?" · 〃 defterdeki tekrar işareti":""}</p>`:"")+`</div>`;
+ fitAuto();
 }
+/* Otomatik: geniş panelde yan yana (CSS); yan yana yatay kaydırma gerektiriyorsa alt alta (cok) */
+function fitAuto(){const pB=$("#pB"),l=pB.querySelector(".ldg.d-oto");if(!l)return;l.classList.remove("cok");
+ if(getComputedStyle(l.querySelector(".ldg-sides")).display==="flex"&&pB.scrollWidth>pB.clientWidth+1)l.classList.add("cok")}
 function setLay(l){lay=l;try{localStorage.setItem("txlay",l)}catch(e){}const s=$("#pB").scrollTop;body();$("#pB").scrollTop=s}
 function zoom(nz,cx,cy){
  nz=Math.max(1,Math.min(5,nz));
@@ -865,7 +901,7 @@ $("#zI").onclick=()=>zoom(z*1.5);$("#zO").onclick=()=>zoom(z/1.5);$("#zF").oncli
 $("#vF").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b)show(+b.dataset.j)});
 $("#mode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(b)setMode(b.dataset.m)});
 $("#lay").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(b)setLay(b.dataset.l)});
-$("#pB").addEventListener("click",e=>{if(!e.target.closest("#yan"))return;yan=!yan;try{localStorage.setItem("txyan",yan?"1":"0")}catch(e){}setLay(lay)});
+$("#pB").addEventListener("click",e=>{const b=e.target.closest("#duz button[data-d]");if(!b)return;duz=b.dataset.d;try{localStorage.setItem("txduz",duz)}catch(e){}setLay(lay);$(`#duz button[data-d="${duz}"]`)?.focus()});
 $("#cp").onclick=async()=>{const p=list[idx],t=TX[key(p)],tb=t&&hasTable(t.tablo)&&lay==="d"?t.tablo:null;const txt=tb?ledgerText(tb):t?t.p.map(r=>mode==="o"?r[0]:mode==="t"?r[1]:r[0]+"\n"+r[1]).join("\n\n"):p[3];
  const cp=$("#cp"),lb=m=>{cp.querySelector("span").textContent=m;cp.title=m;cp.setAttribute("aria-label",m)};
  try{await navigator.clipboard.writeText(`${p[2]}\n\n${txt}`);lb("Kopyalandı");cp.classList.add("ok")}catch(e){lb("Kopyalanamadı")}setTimeout(()=>{lb("Kopyala");cp.classList.remove("ok")},1600)};
@@ -877,6 +913,37 @@ V.addEventListener("pointermove",e=>{if(!drag)return;V.scrollLeft=drag.l-(e.clie
 const end=()=>{drag=null;V.classList.remove("drag")};V.addEventListener("pointerup",end);V.addEventListener("pointercancel",end);
 document.addEventListener("keydown",e=>{if(!dlg.open)return;if(e.key==="ArrowLeft")show(idx-1);if(e.key==="ArrowRight")show(idx+1);if(e.key==="+"||e.key==="=")zoom(z*1.5);if(e.key==="-")zoom(z/1.5);if(e.key==="0")zoom(1)});
 dlg.addEventListener("close",()=>{I.src=""});
+/* panel genişliği: tutamaç (sürükle, çift tık = varsayılan, ok tuşları ±40 px); dar ekranda fotoğraf yüksekliği */
+const G=$("#gut"),VG=$(".vwg"),MQ=matchMedia("(max-width:900px)"),PW0=460,STEP=40;
+const cust={w:0,h:0};
+try{cust.w=+localStorage.getItem("txpw")||0;cust.h=+localStorage.getItem("txph")||0}catch(e){}
+const lim=n=>n?[120,Math.max(120,innerHeight-160)]:[320,Math.max(320,Math.round(innerWidth*.7))];
+function size(v,save){
+ const n=MQ.matches,[a,b]=lim(n),k=n?"h":"w";
+ if(save){cust[k]=v;try{v?localStorage.setItem(n?"txph":"txpw",Math.round(v)):localStorage.removeItem(n?"txph":"txpw")}catch(e){}}
+ v=Math.round(Math.min(b,Math.max(a,cust[k]||(n?innerHeight*.42:PW0))));
+ VG.style.setProperty(n?"--ph":"--pw",v+"px");
+ G.setAttribute("aria-orientation",n?"horizontal":"vertical");
+ G.setAttribute("aria-label",n?"Fotoğraf ve panel yüksekliği":"Panel genişliği");
+ G.setAttribute("aria-valuemin",a);G.setAttribute("aria-valuemax",b);G.setAttribute("aria-valuenow",v);
+ G.setAttribute("aria-valuetext",(n?"Fotoğraf yüksekliği ":"Panel genişliği ")+v+" piksel");
+ if(z===1&&I.getAttribute("src"))zoom(1);
+ return v;
+}
+G.addEventListener("pointerdown",e=>{if(e.button!==0)return;e.preventDefault();G.setPointerCapture(e.pointerId);G.classList.add("on");VG.classList.add("rs");G.focus()});
+G.addEventListener("pointermove",e=>{if(!G.classList.contains("on"))return;const r=VG.getBoundingClientRect();size(MQ.matches?e.clientY-r.top:r.right-e.clientX,true)});
+const gEnd=()=>{G.classList.remove("on");VG.classList.remove("rs")};
+G.addEventListener("pointerup",gEnd);G.addEventListener("pointercancel",gEnd);G.addEventListener("lostpointercapture",gEnd);
+G.addEventListener("dblclick",()=>size(0,true));
+G.addEventListener("keydown",e=>{
+ const n=MQ.matches,cur=+G.getAttribute("aria-valuenow"),[a,b]=lim(n);let v=null;
+ if(e.key==="ArrowLeft")v=cur+(n?-STEP:STEP);else if(e.key==="ArrowRight")v=cur+(n?STEP:-STEP);
+ else if(e.key==="ArrowUp")v=cur+(n?-STEP:STEP);else if(e.key==="ArrowDown")v=cur+(n?STEP:-STEP);
+ else if(e.key==="Home")v=a;else if(e.key==="End")v=b;
+ if(v===null)return;e.preventDefault();e.stopPropagation();size(v,true)});
+MQ.addEventListener("change",()=>size());addEventListener("resize",()=>size());
+size();
+new ResizeObserver(()=>fitAuto()).observe($("#pnl"));
 
 gallery();route();
 }
