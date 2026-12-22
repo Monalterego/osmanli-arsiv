@@ -40,6 +40,8 @@ Veri, sondan bir önceki `<script>` bloğunda üç sabit olarak durur:
 
 Yeni fotoğraf eklerken üçünü birlikte güncelle: resim dosyaları, `P` satırı, `TX` girdisi.
 
+Görüntüsü repoya konamayan sayfa (ör. SALT'ın çevrimiçi görüntüleri, kullanım izni netleşmeden): `P` satırına beşinci alan olarak `{salt: "SALT bağlantısı"}` ekle, resim dosyası koyma. Galeri, görüntüleyici ve film şeridi bu sayfalarda resim yerine "Görüntü yok" ve "SALT'ta aç" gösterir; fotoğraf sayacı bunları saymaz. Ziyarette görülmeyen defterin `LEDGERS` kaydına `inceleme: "..."` alanını yaz: galeride kartta görünür ve defter "Seçilen beş kayıt" tablosuna girmez. İzin gelince resmi ekleyip beşinci alanı kaldırman yeterli.
+
 ### Transkripsiyon kuralları
 
 - Okunamayan ya da emin olunmayan yer: `[?]`.
