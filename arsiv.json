@@ -143,19 +143,67 @@
         "url": "https://archives.saltresearch.org/handle/123456789/2322",
         "children": [
           {
-            "name": "Caisse des dépôts des titres (1939-1940)",
+            "name": "MDT001 · Bureau de Péra [Valeurs acquises pour clients] (1896-04-10 – 1897-06-16)",
             "url": "https://archives.saltresearch.org/handle/123456789/2322"
           },
           {
-            "name": "B.I.O. Caisse des dépôts des titres (1934-1935)",
+            "name": "MDT002 · Bureau de Karakeuy [Valeurs acquises pour clients] (1896-04-11 – 1896-08-11)",
             "url": "https://archives.saltresearch.org/handle/123456789/2322"
           },
           {
-            "name": "Bureau de Pera - Valeurs acquises pour clients (1896-1897)",
+            "name": "MDT003 · Caisse des dépôts des titres (1924-09-10 – 1925-02-16)",
             "url": "https://archives.saltresearch.org/handle/123456789/2322"
           },
           {
-            "name": "Bureau de Karakeuy - Valeurs acquises pour clients (1896)",
+            "name": "MDT004 · Caisse des dépôts des titres (1926-01-23 – 1926-11-27)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT005 · Caisse des dépôts des titres (1926-11-28 – 1927-12-31)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT006 · Caisse des dépôts des titres (1928-01-02 – 1929-04-13)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT007 · Caisse des dépôts des titres (1929-04-14 – 1930-05-20)",
+            "url": "https://archives.saltresearch.org/handle/123456789/168081"
+          },
+          {
+            "name": "MDT008 · Caisse des dépôts des titres (1930-05-21 – 1931-04-08)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT009 · Caisse des dépôts des titres (1932-10-22 – 1933-12-14)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT010 · Caisse des dépôts des titres (1933-12-16 – 1934-08-07)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT011 · B.I.O. Caisse des dépôts des titres (1934-08-08 – 1935-02-12)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT012 · Caisse des dépôts des titres (1935-02-13 – 1935-09-14)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT013 · Caisse des dépôts des titres (1935-09-16 – 1936-11-11)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT014 · Caisse des dépôts des titres (1936-11-12 – 1938-04-01)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT015 · Caisse des dépôts des titres (1939-01-02 – 1940-03-14)",
+            "url": "https://archives.saltresearch.org/handle/123456789/2322"
+          },
+          {
+            "name": "MDT016 · Caisse des dépôts des titres (1940-03-15 – 1941-12-08)",
             "url": "https://archives.saltresearch.org/handle/123456789/2322"
           }
         ]

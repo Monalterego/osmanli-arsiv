@@ -4,6 +4,9 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": ".",
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ],
   "redirects": [
     { "source": "/salt-2026-12", "destination": "/", "permanent": true },
     { "source": "/salt-2026-12/", "destination": "/", "permanent": true },

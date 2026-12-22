@@ -16,6 +16,7 @@ Sayfa tek dosya: kökteki `index.html`. Fotoğraflar `img/` altında, arşiv har
 
 - Ayarlar `vercel.json`'da: framework yok, kurulum ve derleme komutu boş, çıktı klasörü kök (`.`).
 - Eski adres `/salt-2026-12/` (ve `/salt-2026-12/index.html`, `/salt-2026-12/img/...`) `vercel.json`'daki yönlendirmelerle köke gider; hash (`#defterler` gibi) tarayıcıda korunur. Danışmana gönderilen bağlantı bu adres; yönlendirmeleri silme.
+- Site arama motorlarına kapalı: `index.html`'deki `<meta name="robots" content="noindex, nofollow">` ve `vercel.json`'da bütün yollar için `X-Robots-Tag: noindex, nofollow` başlığı. İkisini de kaldırma.
 - `.vercelignore` Markdown notlarını yayından çıkarır. Köke yeni bir yardımcı dosya eklersen yayınlanmaması gerekiyorsa oraya da yaz.
 
 - Her fotoğrafın iki sürümü var: `X.jpg` (büyük) ve `X_t.jpg` (küçük resim).
@@ -39,6 +40,8 @@ Veri, sondan bir önceki `<script>` bloğunda üç sabit olarak durur:
   ```
 
 Yeni fotoğraf eklerken üçünü birlikte güncelle: resim dosyaları, `P` satırı, `TX` girdisi.
+
+Görüntüsü repoya konamayan sayfa (ör. SALT'ın çevrimiçi görüntüleri, kullanım izni netleşmeden): `P` satırına beşinci alan olarak `{salt: "SALT bağlantısı"}` ekle, resim dosyası koyma. Galeri, görüntüleyici ve film şeridi bu sayfalarda resim yerine "Görüntü yok" ve "SALT'ta aç" gösterir; fotoğraf sayacı bunları saymaz. Ziyarette görülmeyen defterin `LEDGERS` kaydına `inceleme: "..."` alanını yaz: galeride kartta görünür ve defter "Seçilen beş kayıt" tablosuna girmez. İzin gelince resmi ekleyip beşinci alanı kaldırman yeterli.
 
 ### Transkripsiyon kuralları
 
