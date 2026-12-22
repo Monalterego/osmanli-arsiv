@@ -16,6 +16,7 @@ Sayfa tek dosya: kökteki `index.html`. Fotoğraflar `img/` altında, arşiv har
 
 - Ayarlar `vercel.json`'da: framework yok, kurulum ve derleme komutu boş, çıktı klasörü kök (`.`).
 - Eski adres `/salt-2026-12/` (ve `/salt-2026-12/index.html`, `/salt-2026-12/img/...`) `vercel.json`'daki yönlendirmelerle köke gider; hash (`#defterler` gibi) tarayıcıda korunur. Danışmana gönderilen bağlantı bu adres; yönlendirmeleri silme.
+- Site arama motorlarına kapalı: `index.html`'deki `<meta name="robots" content="noindex, nofollow">` ve `vercel.json`'da bütün yollar için `X-Robots-Tag: noindex, nofollow` başlığı. İkisini de kaldırma.
 - `.vercelignore` Markdown notlarını yayından çıkarır. Köke yeni bir yardımcı dosya eklersen yayınlanmaması gerekiyorsa oraya da yaz.
 
 - Her fotoğrafın iki sürümü var: `X.jpg` (büyük) ve `X_t.jpg` (küçük resim).
