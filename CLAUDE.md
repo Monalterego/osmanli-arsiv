@@ -19,7 +19,9 @@ Sayfa tek dosya: kökteki `index.html`. Fotoğraflar `img/` altında, arşiv har
 - Site arama motorlarına kapalı: `index.html`'deki `<meta name="robots" content="noindex, nofollow">` ve `vercel.json`'da bütün yollar için `X-Robots-Tag: noindex, nofollow` başlığı. İkisini de kaldırma.
 - `.vercelignore` Markdown notlarını yayından çıkarır. Köke yeni bir yardımcı dosya eklersen yayınlanmaması gerekiyorsa oraya da yaz.
 
-- Her fotoğrafın iki sürümü var: `X.jpg` (büyük) ve `X_t.jpg` (küçük resim).
+- Her fotoğrafın iki sürümü var: `X.jpg` (büyük) ve `X_t.jpg` (küçük resim). Büyük sürümün uzun kenarı en çok 2400 px, küçüğün 520 px.
+- Bazı sayfaların üçüncü bir keskin sürümü var: `X_b.jpg` (uzun kenarı 5000 px, kalite ~80). Görüntüleyici bunu yalnızca yakınlaştırınca yükler. Hangi sayfalarda olduğu script içindeki `BIG` kümesinde yazılı; yeni `_b` dosyası eklersen oraya da ekle.
+- Görüntüleyici OpenSeadragon kullanır: `vendor/openseadragon/` (sürüm 6.1.1, lisansıyla). CDN kullanılmaz; kütüphane görüntüleyici ilk açılınca yüklenir. Sürüm yükseltirken dosyayı ve `LICENSE.txt`'yi birlikte değiştir.
 - Dosya adları: `{kod}_{slug}.jpg`. Kod, defterin `kod` alanıdır; alan "—" ise defterin `id`'si kullanılır. Örnekler: `MGL025_s038.jpg`, `jds1_s001.jpg`, `smyrne_s019.jpg`.
 
 ### Sayfa yapısı
